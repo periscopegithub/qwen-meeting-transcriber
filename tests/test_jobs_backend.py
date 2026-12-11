@@ -802,7 +802,7 @@ with transcribe.gpu_session(emit):
                 finally:
                     observer.shutdown()
                 # Interrupt while still waiting: no Torch import or inference is reached.
-                cli.terminate()
+                self.manager._kill_tree(jobs.psutil.Process(cli.pid))
                 cli.wait(timeout=5)
                 observer=jobs.JobManager(cli_store,self.folder/'cli-jobs')
                 try:
@@ -811,7 +811,7 @@ with transcribe.gpu_session(emit):
                     observer.shutdown()
             finally:
                 if cli is not None and cli.poll() is None:
-                    cli.terminate()
+                    self.manager._kill_tree(jobs.psutil.Process(cli.pid))
                     cli.wait(timeout=5)
                 self.manager.shutdown()
 
