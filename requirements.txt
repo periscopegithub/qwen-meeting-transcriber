@@ -1,0 +1,11 @@
+# CUDA wheels are installed separately from the official PyTorch cu128 index.
+qwen-asr==0.0.6
+pyannote.audio==4.2.0
+torch==2.8.0+cu128
+torchaudio==2.8.0+cu128
+torchcodec==0.7.0
+numpy==2.2.6
+gradio==6.17.3
+filelock==4.4.1
+psutil==7.2.2
+soundfile==0.14.0

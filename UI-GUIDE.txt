@@ -1,0 +1,84 @@
+LOCAL MEETING TRANSCRIBER — BROWSER INTERFACE
+
+OPEN
+Double-click Open-Transcriber.cmd. Keep the launcher running while using the
+app. The browser connects only to this PC. No recording is sent to a cloud
+transcription service. Your existing models and GPU environment are reused.
+
+NEW RECORDING
+1. Choose one audio or video recording.
+2. Choose the meeting language. Auto detects it; Mandarin maps to Chinese.
+3. Leave speaker separation on unless speaker labels are unnecessary.
+   If you know the speaker count, enter it; otherwise use Auto.
+4. Add optional recognition hints: names, acronyms, vocabulary, and background.
+   Hints guide word recognition, not summaries, translation, or rewriting.
+5. Start transcription. The stage indicator reports actual work and chunk
+   counts. Stop cancels the app's worker, preserving completed checkpoints.
+
+English and Traditional Chinese interface labels do not change the meeting
+language, prompt, transcript, or the language spoken in your recording.
+
+PROJECTS
+The app retains a recording copy and review audio in its Transcripts folder.
+Saved projects reopen later without loading the speech models. Renaming a
+project changes its displayed title. Deleting requires confirmation and
+removes only the app-owned project copy; your original recording is unchanged.
+Do not manually move the Python environment or model folders.
+
+PRESETS
+Explicitly save a named preset to reuse language, speaker options, and hints.
+Ordinary unsaved prompt drafts stay in the current browser session. A project's
+used settings are retained with that project. Interface language and theme are
+separate preferences. Starting another transcription creates another project.
+
+EDITING
+Choose a timestamped section to edit its text, speaker, or start/end times.
+Use Apply row changes to keep the correction in the session draft, then Save
+edits to save it to the project. Save edits also includes visible row changes.
+Preview this segment creates a bounded clip
+with ordinary Play/Pause controls. Speaker names can be replaced with actual
+names; numbering is not automatic identification of a person's real identity.
+
+Section times must stay within the recording, in chronological order, without
+overlap, and no more than 180 seconds per section. Existing sections can be
+edited; splitting/merging and waveform editing are outside this version.
+
+WORD TIMESTAMPS AFTER CORRECTIONS
+Text or timing changes mark the affected word alignment as stale. Save edits
+updates the corrected TXT and SRT outputs. Edited JSON uses words: null while
+alignment is stale and identifies sections needing realignment. The original
+machine transcript and alignment are preserved separately under original/.
+
+Choose Update word timestamps to run the forced aligner on corrected sections.
+Editing is frozen during this operation. Success commits all updated word
+timestamps together. Cancellation/failure preserves your saved corrections
+and leaves the affected sections marked as needing realignment.
+
+SAVE AND EXPORT
+Download the corrected plain TXT, speaker TXT, SRT, or JSON from the editor.
+Unsaved changes are not silently written over another tab's newer saved work;
+reload the project if a revision conflict is reported. Checkpoint files are
+partial recovery data, not a completed transcript.
+
+LOCAL OPERATION
+The app permits one GPU operation at a time, shared with the command-line
+workflow. A worker may wait for the GPU if another operation owns it. Closing
+a browser tab does not by itself stop the server's worker. Use Stop to cancel.
+Closing the launcher stops its owned workers. Interrupted projects can be
+reopened, but inference is not automatically restarted.
+
+The known optional TorchCodec Windows decoder issue is handled by the existing
+FFmpeg decoding route. Speaker recognition still uses pyannote Community-1.
+Technical details are available in the app's diagnostics area. If another
+application occupies GPU memory, the app uses a CPU fallback or partial CPU
+offload. It keeps the same recognition models and hints; processing is slower.
+
+繁體中文快速指南
+1. 按兩下 Open-Transcriber.cmd，瀏覽器介面只會連接本機。
+2. 選擇錄音檔、會議語言、發言者設定，並按需要輸入辨識提示。
+3. 提示可提供人名、專有名詞及背景，不是摘要、翻譯或改寫指令。
+4. 完成後選取段落，修改文字、發言者及時間，再儲存編輯。
+5. 修改文字或時間後，可按「更新字詞時間」重新對齊錄音。
+6. 原始機器結果會保留；更正版本可匯出 TXT、SRT 及 JSON。
+7. 儲存的本機專案會保留錄音副本，以便日後繼續編輯。
+8. 介面語言與會議語言分開設定，切換介面不會改變轉錄內容。
